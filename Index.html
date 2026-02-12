@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista TO DO</title>
+</head>
+<body>
+
+    <h2>Lista de Actividades</h2>
+
+    <input type="text" id="actividad" placeholder="Escribe una actividad">
+    <button onclick="guardarActividad()">Registrar</button>
+
+    <ul id="lista"></ul>
+
+    <script>
+        
+        let tareas = JSON.parse(localStorage.getItem("tareas")) || [];
+
+        function mostrarTareas() {
+            const lista = document.getElementById("lista");
+            lista.innerHTML = "";
+
+            tareas.forEach(function(tarea) {
+                let li = document.createElement("li");
+                li.textContent = tarea;
+                lista.appendChild(li);
+            });
+        }
+
+        function guardarActividad() {
+            let input = document.getElementById("actividad");
+            let texto = input.value.trim();
+
+            if (texto === "") {
+                alert("Escribe una actividad");
+                return;
+            }
+
+            tareas.push(texto);
+            localStorage.setItem("tareas", JSON.stringify(tareas));
+            input.value = "";
+            mostrarTareas();
+        }
+
+        mostrarTareas();
+    </script>
+
+</body>
+</html>
